@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build unpacked and distributable Flow Local Test packages.
+"""Build unpacked and distributable Flow Local Patcher packages.
 
 The build is intentionally dependency-free: Python 3.9+ is enough.  Both
 packages share src/patch.js and the icons in assets/icons.  Archive timestamps
@@ -157,8 +157,8 @@ def main() -> int:
 
     archives: list[Path] = []
     if not args.no_zip:
-        chromium_zip = DIST / f"flow-patcher-chromium-{version}.zip"
-        firefox_xpi = DIST / f"flow-patcher-firefox-{version}.xpi"
+        chromium_zip = DIST / f"flow-local-patcher-chromium-{version}.zip"
+        firefox_xpi = DIST / f"flow-local-patcher-firefox-{version}.xpi"
         zip_directory(chromium_dir, chromium_zip)
         zip_directory(firefox_dir, firefox_xpi)
         archives.extend([chromium_zip, firefox_xpi])

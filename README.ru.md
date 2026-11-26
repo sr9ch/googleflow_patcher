@@ -1,4 +1,4 @@
-# Flow Local Test
+# Flow Local Patcher
 
 [![Build](https://github.com/sr9ch/googleflow_patcher/actions/workflows/build.yml/badge.svg)](https://github.com/sr9ch/googleflow_patcher/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/sr9ch/googleflow_patcher)](https://github.com/sr9ch/googleflow_patcher/releases/latest)
@@ -34,7 +34,7 @@ Firefox-версия использует `webRequest.filterResponseData` — э
 
 ### Chrome / Chromium
 
-1. Скачайте `flow-patcher-chromium-<версия>.zip` из [Releases](https://github.com/sr9ch/googleflow_patcher/releases/latest) и распакуйте.
+1. Скачайте `flow-local-patcher-chromium-<версия>.zip` из [Releases](https://github.com/sr9ch/googleflow_patcher/releases/latest) и распакуйте.
 2. Откройте `chrome://extensions`.
 3. Включите **Режим разработчика**.
 4. Нажмите **Загрузить распакованное расширение** и выберите папку с `manifest.json`.
@@ -44,7 +44,7 @@ Chrome не позволяет установить обычное распак�
 
 ### Firefox
 
-1. Скачайте `flow-patcher-firefox-<версия>-signed.xpi` из [Releases](https://github.com/sr9ch/googleflow_patcher/releases/latest).
+1. Скачайте `flow-local-patcher-firefox-<версия>-signed.xpi` из [Releases](https://github.com/sr9ch/googleflow_patcher/releases/latest).
 2. Перетащите `.xpi` в окно Firefox или откройте **Дополнения и темы → шестерёнка → Установить дополнение из файла**.
 3. Подтвердите установку.
 4. Откройте <https://flow.google.com/>. На значке должно быть **ON**.
@@ -108,8 +108,8 @@ node tests/patch.test.js
 dist/
 ├── chromium/                         # распакованное расширение Chrome
 ├── firefox/                          # распакованное дополнение Firefox
-├── flow-patcher-chromium-0.5.0.zip
-├── flow-patcher-firefox-0.5.0.xpi    # без подписи
+├── flow-local-patcher-chromium-1.0.zip
+├── flow-local-patcher-firefox-1.0.xpi    # без подписи
 └── SHA256SUMS
 ```
 
@@ -128,7 +128,7 @@ export WEB_EXT_API_SECRET="..."
 Скрипт собирает расширение, запускает `web-ext sign --channel=unlisted` и кладёт результат в:
 
 ```text
-dist/flow-patcher-firefox-<версия>-signed.xpi
+dist/flow-local-patcher-firefox-<версия>-signed.xpi
 ```
 
 Подробности, проверка подписи и смена версии — в [docs/SIGNING.md](docs/SIGNING.md).

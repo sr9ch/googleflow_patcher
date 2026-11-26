@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0] — 2026-11-26
+
+### Changed
+
+- Renamed the product to **Flow Local Patcher** in both browser manifests, UI labels, documentation, installers and release artifact names.
+- Firefox add-on ID is now `flow-local-patcher@kirillch11k.addons.mozilla.org`.
+- Both browser manifests bumped to version `1.0`.
+
 ## [0.5.0] — 2026-11-26
 
 First public repository release.
@@ -22,8 +30,7 @@ First public repository release.
 
 ### Changed
 
-- Unified both browser manifests at version `0.5.0` and the name `Flow Local Test`.
-- Firefox add-on ID is `flow-local-test@kirillch11k.addons.mozilla.org`.
+- Unified both browser manifests at version `0.5.0`.
 - Firefox builds are signed through AMO with `platforms/firefox/sign.sh`.
 
 ### Fixed
@@ -40,7 +47,7 @@ First public repository release.
 ## [0.2.0] — 2026-11-20
 
 - Firefox: ported the shared patcher and the new strategy.
-- Firefox: changed the add-on ID to `flow-local-test@kirillch11k.addons.mozilla.org`.
+- Firefox: switched to a fixed AMO add-on ID.
 - Firefox: AMO-signed unlisted XPI.
 
 ## [0.1.x] — 2026-11-19

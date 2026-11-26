@@ -65,9 +65,9 @@ jobs:
       - name: Upload packages
         uses: actions/upload-artifact@v4
         with:
-          name: flow-patcher-${{ runner.os }}
+          name: flow-local-patcher-${{ runner.os }}
           if-no-files-found: error
           path: |
-            dist/flow-patcher-*.zip
-            dist/flow-patcher-*.xpi
+            dist/flow-local-patcher-*.zip
+            dist/flow-local-patcher-*.xpi
             dist/SHA256SUMS

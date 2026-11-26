@@ -21,27 +21,27 @@ const STATUS = {
   OFF: {
     text: "OFF",
     color: "#5f6368",
-    title: "Flow local test: OFF. Click to enable."
+    title: "Flow Local Patcher: OFF. Click to enable."
   },
   ON: {
     text: "ON",
     color: "#1a73e8",
-    title: "Flow local test: ON. New Flow tabs are handled automatically."
+    title: "Flow Local Patcher: ON. New Flow tabs are handled automatically."
   },
   RUN: {
     text: "RUN",
     color: "#f9ab00",
-    title: "Preparing Flow local test…"
+    title: "Preparing Flow Local Patcher…"
   },
   OK: {
     text: "OK",
     color: "#188038",
-    title: "Flow local test applied. Automatic mode remains ON."
+    title: "Flow Local Patcher applied. Automatic mode remains ON."
   },
   ERR: {
     text: "ERR",
     color: "#d93025",
-    title: "Flow local test stopped. Hover for details."
+    title: "Flow Local Patcher stopped. Hover for details."
   }
 };
 

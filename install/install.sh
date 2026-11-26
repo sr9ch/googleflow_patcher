@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Flow Local Test installer for Linux and macOS.
+# Flow Local Patcher installer for Linux and macOS.
 # Copies the built extension to a stable user folder and opens the browser's
 # add-on page. It never edits a browser profile directly.
 set -euo pipefail
@@ -87,8 +87,8 @@ VERSION="$("$PYTHON" -c 'import json,sys; print(json.load(open(sys.argv[1], enco
 [ -n "$VERSION" ] || VERSION="unknown"
 
 case "$(uname -s)" in
-  Darwin) DATA_HOME="${HOME}/Library/Application Support/FlowLocalTest" ;;
-  *)      DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/flow-local-test" ;;
+  Darwin) DATA_HOME="${HOME}/Library/Application Support/FlowLocalPatcher" ;;
+  *)      DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/flow-local-patcher" ;;
 esac
 
 copy_tree() {
@@ -106,25 +106,25 @@ prepare_chromium() {
   echo "  1. Open chrome://extensions (or edge://extensions, brave://extensions)."
   echo "  2. Enable Developer mode."
   echo "  3. Click Load unpacked and choose the folder above."
-  echo "  4. Keep exactly one copy of Flow Local Test enabled."
+  echo "  4. Keep exactly one copy of Flow Local Patcher enabled."
 }
 
 prepare_firefox() {
   local target="$DATA_HOME/firefox"
-  local signed="$REPO_ROOT/dist/flow-patcher-firefox-${VERSION}-signed.xpi"
-  local unsigned="$REPO_ROOT/dist/flow-patcher-firefox-${VERSION}.xpi"
+  local signed="$REPO_ROOT/dist/flow-local-patcher-firefox-${VERSION}-signed.xpi"
+  local unsigned="$REPO_ROOT/dist/flow-local-patcher-firefox-${VERSION}.xpi"
   mkdir -p -- "$target"
   if [ -f "$signed" ]; then
-    cp -f -- "$signed" "$target/flow-patcher-firefox-${VERSION}-signed.xpi"
+    cp -f -- "$signed" "$target/flow-local-patcher-firefox-${VERSION}-signed.xpi"
     echo
-    echo "Firefox signed package: $target/flow-patcher-firefox-${VERSION}-signed.xpi"
+    echo "Firefox signed package: $target/flow-local-patcher-firefox-${VERSION}-signed.xpi"
     echo "  1. Open about:addons."
     echo "  2. Click the gear icon, then Install Add-on From File..."
     echo "  3. Choose the signed .xpi above."
   elif [ -f "$unsigned" ]; then
-    cp -f -- "$unsigned" "$target/flow-patcher-firefox-${VERSION}.xpi"
+    cp -f -- "$unsigned" "$target/flow-local-patcher-firefox-${VERSION}.xpi"
     echo
-    echo "Firefox package is unsigned: $target/flow-patcher-firefox-${VERSION}.xpi"
+    echo "Firefox package is unsigned: $target/flow-local-patcher-firefox-${VERSION}.xpi"
     echo "  For a permanent install, sign it first (see docs/SIGNING.md)."
     echo "  For a temporary test: about:debugging -> This Firefox -> Load Temporary Add-on."
   else

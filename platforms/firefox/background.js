@@ -13,8 +13,8 @@ async function readEnabled() {
 
 async function setBadge(status, detail) {
   const styles = {
-    OFF: { color: "#5f6368", title: "Enable Flow local test" },
-    ON: { color: "#188038", title: "Disable Flow local test" },
+    OFF: { color: "#5f6368", title: "Enable Flow Local Patcher" },
+    ON: { color: "#188038", title: "Disable Flow Local Patcher" },
     ERR: { color: "#d93025", title: "Flow test stopped: frontend build changed" }
   };
   const style = styles[status] || styles.OFF;

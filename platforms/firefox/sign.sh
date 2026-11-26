@@ -8,7 +8,7 @@
 #   WEB_EXT_API_KEY=user:12345:678 WEB_EXT_API_SECRET=... ./platforms/firefox/sign.sh
 #
 # The signed XPI is copied to:
-#   dist/flow-patcher-firefox-<version>-signed.xpi
+#   dist/flow-local-patcher-firefox-<version>-signed.xpi
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -26,7 +26,7 @@ SIGNED_DIR="dist/signed"
 rm -rf "$SIGNED_DIR"
 mkdir -p "$SIGNED_DIR"
 
-echo "Signing Flow Local Test ${VERSION} on AMO (${CHANNEL})..."
+echo "Signing Flow Local Patcher ${VERSION} on AMO (${CHANNEL})..."
 npx --yes web-ext@8 sign \
   --source-dir=dist/firefox \
   --artifacts-dir="$SIGNED_DIR" \
@@ -42,7 +42,7 @@ if [[ ${#SIGNED_FILES[@]} -eq 0 ]]; then
 fi
 SIGNED_XPI="${SIGNED_FILES[0]}"
 
-OUT="dist/flow-patcher-firefox-${VERSION}-signed.xpi"
+OUT="dist/flow-local-patcher-firefox-${VERSION}-signed.xpi"
 cp "$SIGNED_XPI" "$OUT"
 
 echo

@@ -1,10 +1,10 @@
-# Flow Local Test
+# Flow Local Patcher
 
 [![Build](https://github.com/sr9ch/googleflow_patcher/actions/workflows/build.yml/badge.svg)](https://github.com/sr9ch/googleflow_patcher/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/sr9ch/googleflow_patcher)](https://github.com/sr9ch/googleflow_patcher/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A small browser extension for **local testing of Google Flow**. When Flow's frontend decides that the current session is in an unsupported country and redirects to `/unsupported-country`, the extension patches that client-side route guard in the downloaded JavaScript bundle and lets the page continue loading.
+A small browser extension for **local patching of the Google Flow frontend**. When Flow's frontend decides that the current session is in an unsupported country and redirects to `/unsupported-country`, the extension patches that client-side route guard in the downloaded JavaScript bundle and lets the page continue loading.
 
 It is available for **Chrome/Chromium** and **Firefox**, and works on **Windows, macOS and Linux**.
 
@@ -34,7 +34,7 @@ The Firefox build uses `webRequest.filterResponseData`, which is Firefox-only. T
 
 ### Chrome / Chromium
 
-1. Download `flow-patcher-chromium-<version>.zip` from [Releases](https://github.com/sr9ch/googleflow_patcher/releases/latest) and unzip it.
+1. Download `flow-local-patcher-chromium-<version>.zip` from [Releases](https://github.com/sr9ch/googleflow_patcher/releases/latest) and unzip it.
 2. Open `chrome://extensions`.
 3. Enable **Developer mode**.
 4. Click **Load unpacked** and select the unzipped folder (the one containing `manifest.json`).
@@ -44,7 +44,7 @@ Chrome does not allow a regular unpacked extension to be installed silently from
 
 ### Firefox
 
-1. Download `flow-patcher-firefox-<version>-signed.xpi` from [Releases](https://github.com/sr9ch/googleflow_patcher/releases/latest).
+1. Download `flow-local-patcher-firefox-<version>-signed.xpi` from [Releases](https://github.com/sr9ch/googleflow_patcher/releases/latest).
 2. Open Firefox and drag the `.xpi` file into the browser window, or use **Add-ons and themes → gear → Install Add-on From File**.
 3. Confirm the installation.
 4. Open <https://flow.google.com/>. The toolbar icon should show **ON**.
@@ -108,8 +108,8 @@ Output:
 dist/
 ├── chromium/                         # unpacked Chrome extension
 ├── firefox/                          # unpacked Firefox add-on
-├── flow-patcher-chromium-0.5.0.zip
-├── flow-patcher-firefox-0.5.0.xpi    # unsigned
+├── flow-local-patcher-chromium-1.0.zip
+├── flow-local-patcher-firefox-1.0.xpi    # unsigned
 └── SHA256SUMS
 ```
 
@@ -128,7 +128,7 @@ export WEB_EXT_API_SECRET="..."
 The script builds the extension, runs `web-ext sign --channel=unlisted`, and writes:
 
 ```text
-dist/flow-patcher-firefox-<version>-signed.xpi
+dist/flow-local-patcher-firefox-<version>-signed.xpi
 ```
 
 See [docs/SIGNING.md](docs/SIGNING.md) for details, including how to verify the signature and how to rotate the add-on version.

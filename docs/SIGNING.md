@@ -17,7 +17,7 @@ catalog, but AMO signs it and Firefox accepts it permanently.
 The add-on ID is fixed in `platforms/firefox/manifest.json`:
 
 ```json
-"id": "flow-local-test@kirillch11k.addons.mozilla.org"
+"id": "flow-local-patcher@kirillch11k.addons.mozilla.org"
 ```
 
 Do not change it after the first signing. AMO treats a different ID as a new
@@ -73,7 +73,7 @@ What it does:
    ```
 
 6. Copies the produced XPI to
-   `dist/flow-patcher-firefox-<version>-signed.xpi`.
+   `dist/flow-local-patcher-firefox-<version>-signed.xpi`.
 7. Prints its SHA-256.
 
 The first submission creates the add-on; later submissions add a version. AMO's
@@ -87,7 +87,7 @@ it becomes a new add-on).
 A signed XPI contains `META-INF/`:
 
 ```bash
-unzip -l dist/flow-patcher-firefox-0.5.0-signed.xpi
+unzip -l dist/flow-local-patcher-firefox-1.0-signed.xpi
 # META-INF/manifest.mf
 # META-INF/mozilla.sf
 # META-INF/mozilla.rsa
@@ -98,7 +98,7 @@ unzip -l dist/flow-patcher-firefox-0.5.0-signed.xpi
 Inspect the signer certificate:
 
 ```bash
-unzip -p dist/flow-patcher-firefox-0.5.0-signed.xpi META-INF/mozilla.rsa > /tmp/mozilla.rsa
+unzip -p dist/flow-local-patcher-firefox-1.0-signed.xpi META-INF/mozilla.rsa > /tmp/mozilla.rsa
 openssl pkcs7 -inform der -in /tmp/mozilla.rsa -print_certs -noout
 ```
 
@@ -129,8 +129,8 @@ A fresh profile test can also copy the XPI into
 - [ ] `SHA256SUMS` includes the signed XPI.
 - [ ] Commit, tag `v<version>`, push.
 - [ ] Create a GitHub release and attach:
-  - `flow-patcher-chromium-<version>.zip`
-  - `flow-patcher-firefox-<version>-signed.xpi`
+  - `flow-local-patcher-chromium-<version>.zip`
+  - `flow-local-patcher-firefox-<version>-signed.xpi`
   - `SHA256SUMS`
 
 ## Revoking a leaked key

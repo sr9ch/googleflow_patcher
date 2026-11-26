@@ -40,14 +40,14 @@ You selected the wrong folder. Select the folder that **directly contains**
 `manifest.json`, not its parent. In a release ZIP the layout is:
 
 ```text
-flow-patcher-chromium-0.5.0/
+flow-local-patcher-chromium-1.0/
 ├── manifest.json
 ├── background.js
 ├── patch.js
 └── icons/
 ```
 
-Select `flow-patcher-chromium-0.5.0`, not the folder above it.
+Select `flow-local-patcher-chromium-1.0`, not the folder above it.
 
 ### Extension loads but Flow still redirects
 
@@ -62,7 +62,7 @@ Select `flow-patcher-chromium-0.5.0`, not the folder above it.
 ### “This add-on could not be installed because it appears to be corrupt”
 
 The XPI is unsigned or was modified after signing. Use the signed release XPI.
-If you rebuilt the source, the unsigned `dist/flow-patcher-firefox-0.5.0.xpi`
+If you rebuilt the source, the unsigned `dist/flow-local-patcher-firefox-1.0.xpi`
 will only work as a temporary add-on in `about:debugging`, or in Firefox
 Developer Edition/Nightly with `xpinstall.signatures.required = false`.
 

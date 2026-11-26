@@ -1,4 +1,4 @@
-# Flow Local Test installer for Windows.
+# Flow Local Patcher installer for Windows.
 # Copies the built extension to a stable user folder and opens the browser's
 # add-on page. It never edits a browser profile directly.
 [CmdletBinding()]
@@ -16,7 +16,7 @@ Set-StrictMode -Version Latest
 
 $RepoRoot = Split-Path -Parent $PSScriptRoot
 $DistRoot = Join-Path $RepoRoot "dist"
-$DataRoot = Join-Path $env:LOCALAPPDATA "FlowLocalTest"
+$DataRoot = Join-Path $env:LOCALAPPDATA "FlowLocalPatcher"
 
 function Write-Step([string]$Text) {
     Write-Host ""
@@ -91,18 +91,18 @@ function Prepare-Chromium {
     Write-Host "  1. Open chrome://extensions (or edge://extensions, brave://extensions)."
     Write-Host "  2. Enable Developer mode."
     Write-Host "  3. Click Load unpacked and choose the folder above."
-    Write-Host "  4. Keep exactly one copy of Flow Local Test enabled."
+    Write-Host "  4. Keep exactly one copy of Flow Local Patcher enabled."
 }
 
 function Prepare-Firefox {
     $target = Join-Path $DataRoot "firefox"
     New-Item -ItemType Directory -Path $target -Force | Out-Null
 
-    $signed = Join-Path $DistRoot "flow-patcher-firefox-$Version-signed.xpi"
-    $unsigned = Join-Path $DistRoot "flow-patcher-firefox-$Version.xpi"
+    $signed = Join-Path $DistRoot "flow-local-patcher-firefox-$Version-signed.xpi"
+    $unsigned = Join-Path $DistRoot "flow-local-patcher-firefox-$Version.xpi"
 
     if (Test-Path -LiteralPath $signed) {
-        $destination = Join-Path $target "flow-patcher-firefox-$Version-signed.xpi"
+        $destination = Join-Path $target "flow-local-patcher-firefox-$Version-signed.xpi"
         Copy-Item -LiteralPath $signed -Destination $destination -Force
         Write-Host ""
         Write-Host "Firefox signed package: $destination"
@@ -110,7 +110,7 @@ function Prepare-Firefox {
         Write-Host "  2. Click the gear icon, then Install Add-on From File..."
         Write-Host "  3. Choose the signed .xpi above."
     } elseif (Test-Path -LiteralPath $unsigned) {
-        $destination = Join-Path $target "flow-patcher-firefox-$Version.xpi"
+        $destination = Join-Path $target "flow-local-patcher-firefox-$Version.xpi"
         Copy-Item -LiteralPath $unsigned -Destination $destination -Force
         Write-Host ""
         Write-Host "Firefox package is unsigned: $destination"
