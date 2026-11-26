@@ -1,0 +1,32 @@
+# Build output
+dist/
+signed/
+*.xpi
+*.zip
+*.crx
+*.pem
+
+# Signing and local secrets
+.env
+.env.*
+*.key
+*.jwt
+secrets*
+.amo-upload-uuid
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Editors and OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

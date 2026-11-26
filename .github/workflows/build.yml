@@ -1,0 +1,73 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Patch tests
+        run: node tests/patch.test.js
+
+      - name: Build packages
+        run: python scripts/build.py
+
+      - name: Lint Firefox package
+        if: runner.os == 'Linux'
+        run: npx --yes web-ext@8 lint --source-dir dist/firefox
+
+      - name: Verify checksums
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib
+          from pathlib import Path
+
+          root = Path("dist")
+          for line in (root / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+              digest, name = line.split()
+              actual = hashlib.sha256((root / name).read_bytes()).hexdigest()
+              if actual != digest:
+                  raise SystemExit(f"checksum mismatch: {name}")
+          print("checksums ok")
+          PY
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: flow-patcher-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            dist/flow-patcher-*.zip
+            dist/flow-patcher-*.xpi
+            dist/SHA256SUMS
